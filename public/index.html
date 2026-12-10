@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>BMBET111</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#0a3330;color:#fff;font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d423e;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:22px;color:#e53935;flex:1;text-shadow:0 0 1px #fff}.logo span{color:#f5c542}
+.bal{background:#06201f;border:1px solid #f5c54255;border-radius:8px;padding:7px 12px;color:#f5c542;font-weight:700}
+.banner{margin:10px 12px;border-radius:14px;padding:22px 18px;background:linear-gradient(135deg,#7a0f0f,#e8891a);font-weight:900;font-size:22px;color:#ffe9a8;position:relative;overflow:hidden}
+.banner small{display:block;font-weight:500;font-size:13px;margin-top:6px;color:#fff}.banner:after{content:"🎰";position:absolute;right:14px;top:10px;font-size:64px;opacity:.9}
+.quick{display:flex;gap:10px;margin:0 12px}.quick button{flex:1;padding:11px;font-size:14px}
+.tabs{display:flex;margin:12px 0 4px;padding:0 6px}.tabs div{flex:1;text-align:center;padding:10px 0;color:#7fa9a4;font-weight:700;font-size:13px}.tabs .on{color:#f5c542;border-bottom:2px solid #f5c542}
+.sh{display:flex;justify-content:space-between;margin:12px 14px 6px;color:#f5c542;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 10px}
+.card{border-radius:10px;aspect-ratio:3/4;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 4px;font-weight:800;font-size:13px;cursor:pointer;text-align:center;border:1px solid #ffffff22;overflow:hidden;text-shadow:0 1px 3px #000}
+.card b{font-size:52px;position:absolute;top:22%;left:0;right:0;filter:drop-shadow(0 3px 4px #0008)}.card i{font-size:10px;font-style:normal;opacity:.85;font-weight:500}
+.card em{position:absolute;top:0;right:0;background:#f5c542;color:#6b2d00;font-size:10px;font-style:normal;padding:2px 6px;border-radius:0 0 0 8px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#0d423e;border-top:1px solid #f5c54233;z-index:6;height:68px}
+.nav a{flex:1;text-align:center;padding-top:9px;color:#7fa9a4;font-size:12px;text-decoration:none}.nav a b{display:block;font-size:22px}.nav a.on{color:#f5c542}
+.nav a.mid{position:relative}.nav a.mid b{width:56px;height:56px;line-height:56px;border-radius:50%;background:#1b6a62;margin:-24px auto 2px;border:3px solid #0a3330}
+.box{margin:12px;padding:16px;background:#0d423e;border-radius:14px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #f5c54255;background:#06201f;color:#fff;margin:6px 0;font-size:16px}
+button{background:linear-gradient(#ffd66b,#f5a623);border:0;border-radius:24px;padding:12px 22px;font-weight:800;color:#6b2d00;font-size:16px;cursor:pointer}
+button.sec{background:#1b6a62;color:#fff}button:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.res{font-size:22px;text-align:center;margin:14px 0;min-height:60px;font-weight:700}
+.err{color:#ff8080;margin:6px 0}.win{color:#6dff9b}.lose{color:#ff8080}
+.wheelw{position:relative;width:280px;height:280px;margin:16px auto}
+#wheel{width:100%;height:100%;border-radius:50%;border:10px solid #f5a623;transition:transform 4s cubic-bezier(.1,.7,.1,1);box-shadow:0 0 30px #f5a62399;position:relative}
+#wheel span{position:absolute;left:50%;top:50%;font-weight:800;color:#7a3a00;font-size:14px;width:60px;margin-left:-30px;text-align:center}
+.ptr{position:absolute;left:50%;top:-14px;margin-left:-12px;border:12px solid transparent;border-top:24px solid #e53935;z-index:2}
+.go{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#e53935;border:4px solid #ffb199;color:#fff;font-weight:900;z-index:2;padding:0}
+.rw{background:#e53935;text-align:center;font-weight:900;font-size:24px;padding:8px;border-radius:6px;margin:0 20px;color:#fff}
+.tm{display:flex;justify-content:center;gap:6px;align-items:center;margin:10px 0}.tm b{background:#1a1a1a;border:1px solid #f5c542;border-radius:6px;padding:8px 10px;font-size:26px;min-width:48px;display:inline-block}
+table{width:100%;font-size:13px;border-collapse:collapse}td{padding:7px 3px;border-bottom:1px solid #ffffff15}
+.reels{font-size:56px;letter-spacing:8px}
+.mem{background:linear-gradient(135deg,#dfe6ee,#b9c4d1);color:#222;margin:10px;border-radius:16px;padding:18px;position:relative}
+.mem .big{font-size:34px;font-weight:800}.mem .vip{background:#555;color:#fff;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700;display:inline-block}
+.mem .row button{background:#fff;color:#222;border:1px solid #ddd;box-shadow:0 2px 4px #0003;font-size:14px;padding:10px}
+.mc{background:#fff;color:#333;margin:0 10px;border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px}
+.mc div{text-align:center;font-size:12px;cursor:pointer}.mc u{display:flex;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:#fbefd3;align-items:center;justify-content:center;font-size:24px;text-decoration:none}
+.login{min-height:100vh;background:radial-gradient(circle at 50% 30%,#b8860b,#5a0a0a 50%,#120404);text-align:center;padding:30px 20px}
+.lg{width:150px;height:150px;border-radius:50%;margin:0 auto;background:radial-gradient(#b3120f,#6e0505);border:8px solid #f5c542;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:#ffe08a;box-shadow:0 0 40px #f5a623}
+.login h1{font-size:44px;color:#ffd85e;margin:14px 0;text-shadow:0 3px 0 #8a5a00}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#d51212;padding:8px;border-radius:12px;margin-top:20px}.tiles div{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.back{padding:12px 14px;display:flex;align-items:center;gap:10px;background:#0d423e;font-weight:800;color:#f5c542;font-size:18px;position:sticky;top:0;z-index:5}.back span{font-size:26px;cursor:pointer}
+</style></head><body>
+<div id="topw"></div><div id="app"></div><div id="navw"></div>
+<script>
+const REF=new URLSearchParams(location.search).get('ref')||'';let tok=localStorage.tok,user=null,wheel=[100,10,1000,50,5,500,20,2];
+const $=s=>document.querySelector(s),app=$('#app'),go=h=>location.hash=h;
+async function api(p,b){const r=await fetch('/api/'+p,{method:b?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});const j=await r.json();if(r.status===401&&!p.match(/login|register/)){tok=null;user=null;localStorage.removeItem('tok');route()}if(j.user){user=j.user;const b=$('#bal');if(b)b.textContent='৳ '+j.user.coins.toLocaleString()}return j}
+const money=n=>'৳ '+Number(n).toLocaleString();
+const G=[
+['crash','✈️','Sky Crash','#8b1a1a,#2a0a0a','HOT'],['dice','🎲','7 Up 7 Down','#1b5e20,#0a2a10','NEW'],['slots','👑','Super Crown','#e6a800,#7a3a00',''],
+['slots','🦁','Golden Lion','#c2185b,#4a0a2a',''],['crash','🚀','Rocket X','#37474f,#10181c',''],['slots','💎','Fortune Gems','#00897b,#012a25','375x'],
+['flip','🥊','Head & Tail','#c62828,#3a0a0a','NEW'],['dice','🎯','Sic Bo','#5e35b1,#1a0a3a',''],['slots','7️⃣','Lucky 777','#f57c00,#4a2200','3333x'],
+['slots','💰','Money Coming','#2e7d32,#0a2a10','10000x'],['slots','🧞','Aztec Treasure','#6d4c41,#2a1810',''],['slots','🌟','Bangla Beauty','#0277bd,#012a45','']];
+const card=g=>`<div class="card" style="background:linear-gradient(160deg,${g[3]})" onclick="go('#/play/${g[0]}')">${g[4]?`<em>${g[4]}</em>`:''}<b>${g[1]}</b>${g[2]}<i>BMBET</i></div>`;
+function nav(h){const t=[['#/','🏠','Home'],['#/promo','🎁','Promotion'],['#/invite','👥','Invite','mid'],['#/rewards','🏆','Reward'],['#/me','👤','Member']];
+ $('#navw').innerHTML=tok?`<div class="nav">${t.map(x=>`<a href="${x[0]}" class="${x[3]||''} ${h===x[0]?'on':''}"><b>${x[1]}</b>${x[2]}</a>`).join('')}</div>`:''}
+function topbar(){$('#topw').innerHTML=tok?`<div class="top"><div class="logo">BM<span>BET</span>111</div><div class="bal" id="bal" onclick="api('me')">৳ ${user?user.coins.toLocaleString():'—'}</div></div>`:''}
+function sub(t,back){$('#topw').innerHTML=`<div class="back"><span onclick="history.back()">‹</span>${t}</div>`}
+function authView(){$('#topw').innerHTML='';$('#navw').innerHTML='';app.innerHTML=`<div class="login"><div class="lg">BMBET<br>111</div><h1>BMBET111</h1><input id="u" placeholder="Username" autocapitalize=off><input id="p" type="password" placeholder="Password"><div class="err" id="e"></div><div class="row"><button onclick="auth('login')">Login</button><button class="sec" onclick="auth('register')">Register</button></div><p style="margin-top:10px;font-size:13px;color:#ffe9a8">New members get ৳18 free. Play-money games only.</p><div class="tiles">${['👑','✈️','💎','🥊','💰','🎲','🎯','🃏','7️⃣','🌟'].map((e,i)=>`<div style="background:hsl(${i*35},60%,30%)">${e}</div>`).join('')}</div></div>`}
+async function auth(k){const j=await api(k,{name:$('#u').value,password:$('#p').value,ref:REF});if(j.error)return $('#e').textContent=j.error;if(j.admin){sessionStorage.pw=j.key;location.href='/admin';return}tok=j.token;localStorage.tok=tok;user=j.user;route()}
+function home(){topbar();app.innerHTML=`<div class="banner">Welcome to BMBET111<small>Free play-money games · Lucky roulette every 6 hours</small></div>
+<div class="quick"><button onclick="go('#/apply')">Apply ৳</button><button class="sec" onclick="go('#/rewards')">🎡 Lucky Spin</button></div>
+<div class="tabs"><div class="on">🔥 HOT GAMES</div><div>❤️ FAVORITES</div><div>🎰 SLOTS</div></div>
+<div class="sh"><span>Hot Games</span><span onclick="go('#/games')">All ›</span></div><div class="grid">${G.slice(0,9).map(card).join('')}</div>`}
+function games(){sub('Hot Games');app.innerHTML=`<div class="grid" style="padding-top:10px">${G.map(card).join('')}</div>`}
+let tick;
+function rewards(){topbar();const n=wheel.length,cols=['#fff3e0','#ffe0b2'];
+ const bg=`conic-gradient(${wheel.map((_,i)=>`${cols[i%2]} ${i*360/n}deg ${(i+1)*360/n}deg`).join(',')})`;
+ app.innerHTML=`<div class="box" style="text-align:center;background:radial-gradient(#7a1a10,#2a0a08)"><div class="rw">Rewards</div><p style="margin:10px 0;color:#ffe9a8;font-weight:700">The dream journey begins, lucky roulette</p>
+ <div style="font-size:13px">Remaining time</div><div class="tm" id="tm"></div>
+ <div class="wheelw"><div class="ptr"></div><div id="wheel" style="background:${bg}">${wheel.map((w,i)=>`<span style="transform:rotate(${(i+.5)*360/n}deg) translateY(-105px)">৳ ${w}</span>`).join('')}</div><button class="go" id="go" onclick="spin()">GO</button></div><div class="res" id="r"></div></div>`;
+ clearInterval(tick);const t=()=>{const d=user.nextSpin-Date.now(),el=$('#tm');if(!el)return clearInterval(tick);const s=Math.max(0,Math.floor(d/1000));$('#go').disabled=d>0;const p=x=>String(x).padStart(2,'0');el.innerHTML=`<b>${p(s/3600|0)}</b>:<b>${p((s/60)%60|0)}</b>:<b>${p(s%60)}</b>`};t();tick=setInterval(t,1000)}
+let rot=0;
+async function spin(){$('#go').disabled=true;const j=await api('spin',{});if(j.error){$('#r').innerHTML=`<span class=err>${j.error}</span>`;return}
+ const n=wheel.length;rot+=360*5+(360-(j.index+.5)*360/n)-(rot%360);$('#wheel').style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{$('#r').innerHTML=`<span class=win>🎉 You got ৳${j.prize}!</span>`},4100)}
+function promo(){topbar();app.innerHTML=`<div class="banner">Promotions</div><div class="box"><b>🎁 New Member Bonus</b><p style="margin:6px 0">Join and get ৳18 free.</p></div><div class="box"><b>🎡 Lucky Roulette</b><p style="margin:6px 0">Free spin every 6 hours, prizes from ৳2 to ৳1000.</p><button onclick="go('#/rewards')">Spin now</button></div><div class="box"><b>👥 Invite Bonus</b><p style="margin:6px 0">Get ৳10 for every friend who joins.</p><button onclick="go('#/invite')">Invite</button></div>`}
+function invite(){topbar();app.innerHTML=`<div class="box"><h2 style="color:#f5c542;margin-bottom:8px">Invite Friends</h2><p style="font-size:13px;margin-bottom:8px">Get ৳10 when a friend joins with your link.</p><input readonly value="${location.origin}/?ref=${user.name}" onclick="this.select()"></div>`}
+function me(){topbar();app.innerHTML=`<div class="mem"><div class="vip">VIP${user.vip}</div><div style="font-size:20px;font-weight:800;margin:6px 0">${user.name}</div><div class="big">৳ ${user.coins.toLocaleString()}</div><div class="row" style="margin-top:12px"><button onclick="go('#/apply')">Apply</button><button onclick="go('#/applies')">Apply Record</button></div></div>
+<div class="mc">${[['🏆','My Rewards','#/rewards'],['📋','Bet History','#/bets'],['💹','Profit And Loss','#/pnl'],['📝','Apply Record','#/applies'],['🧾','Transaction History','#/tx'],['🎁','Mission','#/mission'],['👥','Invite Friends','#/invite'],['🏷️','Promotion','#/promo'],['🎮','Games','#/games'],['🚪','Logout','logout']].map(x=>`<div onclick="${x[2]==='logout'?'logout()':`go('${x[2]}')`}"><u>${x[0]}</u>${x[1]}</div>`).join('')}</div>`}
+async function listPage(t,f){sub(t);app.innerHTML='<div class="box"><table id="tb"></table></div>';const j=await api('me');$('#tb').innerHTML=f(j.tx)||'<tr><td>No records</td></tr>'}
+const rowx=t=>`<tr><td>${new Date(t.t).toLocaleString()}</td><td>${t.type}</td><td class="${t.amt>=0?'win':'lose'}">${t.amt>0?'+':''}${t.amt}</td></tr>`;
+const isBet=t=>/ bet$/.test(t.type),isWin=t=>/ win/.test(t.type);
+const bets=()=>listPage('Bet History',tx=>tx.filter(t=>isBet(t)||isWin(t)).map(rowx).join(''));
+const txh=()=>listPage('Transaction History',tx=>tx.map(rowx).join(''));
+async function pnl(){sub('Profit And Loss');app.innerHTML='<div class="box" id="pl"></div>';const j=await api('me');const b=j.tx.filter(isBet).reduce((a,t)=>a-t.amt,0),w=j.tx.filter(isWin).reduce((a,t)=>a+t.amt,0);$('#pl').innerHTML=`<table><tr><td>Total bet</td><td>৳ ${b}</td></tr><tr><td>Total won</td><td>৳ ${w.toFixed(2)}</td></tr><tr><td>Profit / Loss</td><td class="${w-b>=0?'win':'lose'}">৳ ${(w-b).toFixed(2)}</td></tr></table>`}
+async function mission(){sub('Mission');app.innerHTML='<div class="box" id="ms"></div>';const j=await api('me');const has=f=>j.tx.some(f);const M=[['Play any game',has(isBet)],['Spin the lucky roulette',has(t=>t.type==='lucky wheel')],['Invite a friend',has(t=>/invite bonus/.test(t.type))]];$('#ms').innerHTML='<table>'+M.map(m=>`<tr><td>${m[0]}</td><td class="${m[1]?'win':''}">${m[1]?'Done ✓':'Not yet'}</td></tr>`).join('')+'</table>'}
+async function applies(){sub('Apply Record');app.innerHTML='<div class="box"><table id="rq"></table></div>';const j=await api('requests');const L={pending:'<span style="color:#f5c542">Pending</span>',success:'<span class=win>Success</span>',failed:'<span class=lose>Failed</span>'};$('#rq').innerHTML=j.reqs.map(r=>`<tr><td>${new Date(r.t).toLocaleString()}</td><td>৳${r.amount}</td><td>${L[r.status]}</td></tr>`).join('')||'<tr><td>No records</td></tr>'}
+function applyPage(){sub('Apply');app.innerHTML=`<div class="box"><p style="font-size:13px;margin-bottom:6px">Send a request to admin. Play-money only, no real payment.</p><input id="aa" type="number" min="1" placeholder="Amount (৳)"><input id="an" placeholder="Note (optional)"><div id="am"></div><button onclick="applyReq()">Apply</button></div>`}
+async function applyReq(){const j=await api('apply',{amount:$('#aa').value,note:$('#an').value});$('#am').innerHTML=j.error?`<div class=err>${j.error}</div>`:'<div class=win>Request sent, waiting for admin.</div>';if(!j.error)$('#aa').value=''}
+function logout(){tok=null;user=null;localStorage.removeItem('tok');route()}
+const betBox=`<input id="bet" type="number" min="1" value="10" placeholder="Bet (৳)">`;
+function gameView(g){sub(({crash:'Sky Crash',dice:'Dice',slots:'Super Slots',flip:'Head & Tail'})[g]||g);const h=`<div class="box">`;
+ if(g==='dice')app.innerHTML=h+`${betBox}<input id="tg" type="number" min="5" max="95" value="50"><p style="font-size:12px;opacity:.7">Win if the roll is under this number (5-95). Payout 96/number.</p><div class="res" id="r"></div><button onclick="doDice()">Roll</button></div>`;
+ if(g==='flip')app.innerHTML=h+`${betBox}<div class="res" id="r"></div><div class="row"><button onclick="doFlip('H')">Head</button><button onclick="doFlip('T')">Tail</button></div></div>`;
+ if(g==='slots')app.innerHTML=h+`${betBox}<div class="res reels" id="r">🎰🎰🎰</div><button onclick="doSlots()">Spin</button></div>`;
+ if(g==='crash')app.innerHTML=h+`${betBox}<div class="res" id="r" style="font-size:44px">1.00x</div><div class="row"><button id="cb" onclick="crashStart()">Bet</button><button id="cc" class="sec" onclick="crashCash()" disabled>Cash out</button></div><div class=err id="e"></div></div>`}
+const out=j=>{if(j.error){$('#r').innerHTML=`<span class=err>${j.error}</span>`;return false}return true};
+const msg=j=>j.win?`<div class=win>You won +৳${j.payout}</div>`:`<div class=lose>You lost</div>`;
+async function doDice(){const j=await api('play/dice',{bet:$('#bet').value,target:$('#tg').value});if(out(j))$('#r').innerHTML=`🎲 ${j.roll}${msg(j)}`}
+async function doFlip(p){const j=await api('play/flip',{bet:$('#bet').value,pick:p});if(out(j))$('#r').innerHTML=`${j.result==='H'?'Head':'Tail'}${msg(j)}`}
+async function doSlots(){const j=await api('play/slots',{bet:$('#bet').value});if(out(j))$('#r').innerHTML=`${j.reels.join('')}${msg(j)}`}
+let ci;
+async function crashStart(){const j=await api('play/crash/start',{bet:$('#bet').value});if(j.error)return $('#e').textContent=j.error;$('#e').textContent='';$('#cb').disabled=true;$('#cc').disabled=false;
+ ci=setInterval(async()=>{const s=await api('play/crash/state');if(s.crashed){clearInterval(ci);$('#r').innerHTML=`<span class=lose>💥 Crashed at ${s.at}x</span>`;$('#cb').disabled=false;$('#cc').disabled=true}else if(s.mult)$('#r').textContent=s.mult.toFixed(2)+'x'},250)}
+async function crashCash(){clearInterval(ci);const s=await api('play/crash/cash',{});$('#cb').disabled=false;$('#cc').disabled=true;$('#r').innerHTML=s.crashed?`<span class=lose>💥 Crashed at ${s.at}x</span>`:`<span class=win>+৳${s.payout.toFixed(2)} (${s.mult}x)</span>`}
+const R={'#/':home,'#/games':games,'#/rewards':rewards,'#/promo':promo,'#/invite':invite,'#/me':me,'#/bets':bets,'#/tx':txh,'#/pnl':pnl,'#/mission':mission,'#/applies':applies,'#/apply':applyPage};
+async function route(){clearInterval(tick);clearInterval(ci);const h=location.hash||'#/';
+ if(!tok)return authView();
+ if(!user){const j=await api('me');if(j.error)return authView();wheel=j.wheel}
+ nav(h);if(h.startsWith('#/play/'))gameView(h.slice(7));else(R[h]||home)()}
+addEventListener('hashchange',route);route();
+</script></body></html>
