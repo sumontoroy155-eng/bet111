@@ -29,35 +29,40 @@ button.sec{background:#1b5a55;color:#fff}button:disabled{opacity:.5}
 table{width:100%;font-size:13px;border-collapse:collapse}td{padding:6px 2px;border-bottom:1px solid #ffffff15}
 .reels{font-size:56px;letter-spacing:8px}
 </style></head><body>
-<div class="top"><div class="logo">BM<span>BET</span>111</div><div class="bal" id="bal" onclick="go('#/me')">🪙 —</div></div>
+<div class="top"><div class="logo">BM<span>BET</span>111</div><div class="bal" id="bal" onclick="go('#/me')">৳ —</div></div>
 <div id="app"></div>
-<div class="nav"><a href="#/" id="n1"><b>🏠</b>হোম</a><a href="#/rewards" id="n2"><b>🎁</b>রিওয়ার্ড</a><a href="#/games" id="n3"><b>🎮</b>গেম</a><a href="#/me" id="n4"><b>👤</b>মেম্বার</a></div>
+<div class="nav"><a href="#/promo" id="n5"><b>🏷️</b>প্রমোশন</a><a href="#/" id="n1"><b>🏠</b>হোম</a><a href="#/rewards" id="n2"><b>🎁</b>রিওয়ার্ড</a><a href="#/games" id="n3"><b>🎮</b>গেম</a><a href="#/me" id="n4"><b>👤</b>মেম্বার</a></div>
 <script>
-let tok=localStorage.tok,user=null,wheel=[100,10,1000,50,5,500,20,2];
+const REF=new URLSearchParams(location.search).get('ref')||'';let tok=localStorage.tok,user=null,wheel=[100,10,1000,50,5,500,20,2];
 const $=s=>document.querySelector(s),app=$('#app');
 const go=h=>location.hash=h;
 async function api(p,b){const r=await fetch('/api/'+p,{method:b?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});const j=await r.json();if(r.status===401&&!p.match(/login|register/)){tok=null;localStorage.removeItem('tok');route()}if(j.user)setUser(j.user);return j}
-function setUser(u){user=u;$('#bal').textContent='🪙 '+u.coins.toLocaleString()}
-const G=[['crash','✈️','Aviator Crash','#7a1020,#2a0a10'],['dice','🎲','Dice','#1b5e20,#0a2a10'],['slots','🎰','Super Slots','#6a1b9a,#2a0a40'],['flip','🪙','Coin Flip','#f57f17,#4a2a00'],['wheel','🎡','Lucky Wheel','#0277bd,#012a45'],['dice2','💎','Fortune Gems','#00695c,#012a25']];
-function cards(){return G.filter(g=>g[0]!=='dice2').map(g=>`<div class="card" style="background:linear-gradient(160deg,${g[3]})" onclick="go('#/${g[0]==='wheel'?'rewards':'play/'+g[0]}')"><b>${g[1]}</b>${g[2]}<i>ভার্চুয়াল কয়েন</i></div>`).join('')}
-function authView(){app.innerHTML=`<div class="box"><h2 style="margin:0 0 8px">লগইন / রেজিস্টার</h2><input id="u" placeholder="ইউজারনেম" autocapitalize=off><input id="p" type="password" placeholder="পাসওয়ার্ড"><div class="err" id="e"></div><div class="row"><button onclick="auth('login')">লগইন</button><button class="sec" onclick="auth('register')">রেজিস্টার</button></div><p style="margin-top:10px;font-size:12px;opacity:.7">নতুন অ্যাকাউন্টে ১০০০ ফ্রি কয়েন। এটা শুধু ভার্চুয়াল কয়েনের গেম, আসল টাকা নয়।</p></div>`}
-async function auth(k){const j=await api(k,{name:$('#u').value,password:$('#p').value});if(j.error)return $('#e').textContent=j.error;tok=j.token;localStorage.tok=tok;route()}
-function home(){app.innerHTML=`<div class="banner">স্বাগতম bmbet111<small>ফ্রি কয়েনে গেম খেলুন, লাকি হুইল স্পিন করুন</small></div><h2>🔥 হট গেমস</h2><div class="grid">${cards()}</div>`}
+function setUser(u){user=u;$('#bal').textContent='৳ '+u.coins.toLocaleString()}
+const G=[['crash','✈️','Aviator Crash','#7a1020,#2a0a10'],['dice','🎲','Dice','#1b5e20,#0a2a10'],['slots','🎰','Super Slots','#6a1b9a,#2a0a40'],['flip','🎯','Coin Flip','#f57f17,#4a2a00'],['wheel','🎡','Lucky Wheel','#0277bd,#012a45'],['dice2','💎','Fortune Gems','#00695c,#012a25']];
+function cards(){return G.filter(g=>g[0]!=='dice2').map(g=>`<div class="card" style="background:linear-gradient(160deg,${g[3]})" onclick="go('#/${g[0]==='wheel'?'rewards':'play/'+g[0]}')"><b>${g[1]}</b>${g[2]}<i>ফ্রি প্লে</i></div>`).join('')}
+function authView(){app.innerHTML=`<div class="box"><h2 style="margin:0 0 8px">লগইন / রেজিস্টার</h2><input id="u" placeholder="ইউজারনেম" autocapitalize=off><input id="p" type="password" placeholder="পাসওয়ার্ড"><div class="err" id="e"></div><div class="row"><button onclick="auth('login')">লগইন</button><button class="sec" onclick="auth('register')">রেজিস্টার</button></div><p style="margin-top:10px;font-size:12px;opacity:.7">নতুন অ্যাকাউন্টে ৳১৮ ফ্রি। এটা শুধু ফ্রি-প্লে গেম, আসল টাকা নয়।</p></div>`}
+async function auth(k){const j=await api(k,{name:$('#u').value,password:$('#p').value,ref:REF});if(j.error)return $('#e').textContent=j.error;tok=j.token;localStorage.tok=tok;route()}
+function home(){app.innerHTML=`<div class="banner">স্বাগতম bmbet111<small>ফ্রি ব্যালেন্সে গেম খেলুন, লাকি হুইল স্পিন করুন</small></div><h2>🔥 হট গেমস</h2><div class="grid">${cards()}</div>`}
 function games(){app.innerHTML=`<h2>সব গেম</h2><div class="grid">${cards()}</div>`}
 let tick;
 function rewards(){const n=wheel.length,cols=['#fff3e0','#ffe0b2'];
  const bg=`conic-gradient(${wheel.map((_,i)=>`${cols[i%2]} ${i*360/n}deg ${(i+1)*360/n}deg`).join(',')})`;
  app.innerHTML=`<div class="box" style="text-align:center"><h2 style="margin:0">🎁 লাকি রুলেট</h2><p style="opacity:.8;font-size:13px">প্রতি ৬ ঘণ্টায় একবার ফ্রি স্পিন</p><div class="timer" id="tm"></div>
- <div class="wheelw"><div class="ptr"></div><div id="wheel" style="background:${bg}">${wheel.map((w,i)=>`<span style="transform:rotate(${(i+.5)*360/n}deg) translateY(-105px)">🪙${w}</span>`).join('')}</div><button class="go" id="go" onclick="spin()">GO</button></div><div class="res" id="r"></div></div>`;
+ <div class="wheelw"><div class="ptr"></div><div id="wheel" style="background:${bg}">${wheel.map((w,i)=>`<span style="transform:rotate(${(i+.5)*360/n}deg) translateY(-105px)">৳${w}</span>`).join('')}</div><button class="go" id="go" onclick="spin()">GO</button></div><div class="res" id="r"></div></div>`;
  clearInterval(tick);const t=()=>{const d=user.nextSpin-Date.now(),el=$('#tm');if(!el)return clearInterval(tick);if(d<=0){el.textContent='এখনই স্পিন করুন!';$('#go').disabled=false}else{const s=Math.floor(d/1000);el.textContent=[s/3600|0,(s/60)%60|0,s%60].map(x=>String(x).padStart(2,'0')).join(' : ');$('#go').disabled=true}};t();tick=setInterval(t,1000)}
 let rot=0;
 async function spin(){$('#go').disabled=true;const j=await api('spin',{});if(j.error){$('#r').innerHTML=`<span class=err>${j.error}</span>`;return}
  const n=wheel.length;rot+=360*5+(360-(j.index+.5)*360/n)-(rot%360);$('#wheel').style.transform=`rotate(${rot}deg)`;
- setTimeout(()=>{$('#r').innerHTML=`<span class=win>🎉 আপনি ${j.prize} কয়েন পেয়েছেন!</span>`},4100)}
-function me(){app.innerHTML=`<div class="box"><div style="font-size:22px;font-weight:800">👤 ${user.name}</div><div>VIP${user.vip}</div><div style="font-size:30px;color:#f5c542;margin:8px 0">🪙 ${user.coins.toLocaleString()}</div><button class="sec" onclick="logout()">লগআউট</button></div><div class="box"><h2 style="margin:0 0 8px">লেনদেনের ইতিহাস</h2><table id="tx"></table></div>`;
- api('me').then(j=>{$('#tx').innerHTML=j.tx.map(t=>`<tr><td>${new Date(t.t).toLocaleString()}</td><td>${t.type}</td><td class="${t.amt>=0?'win':'lose'}">${t.amt>0?'+':''}${t.amt}</td></tr>`).join('')})}
+ setTimeout(()=>{$('#r').innerHTML=`<span class=win>🎉 আপনি ৳${j.prize} পেয়েছেন!</span>`},4100)}
+function me(){app.innerHTML=`<div class="box"><div style="font-size:22px;font-weight:800">👤 ${user.name}</div><div>VIP${user.vip}</div><div style="font-size:30px;color:#f5c542;margin:8px 0">৳ ${user.coins.toLocaleString()}</div><button class="sec" onclick="logout()">লগআউট</button></div>
+<div class="box"><h2 style="margin:0 0 8px">ব্যালেন্সের জন্য আবেদন</h2><input id="aa" type="number" min="1" placeholder="পরিমাণ (৳)"><input id="an" placeholder="নোট (ঐচ্ছিক)"><div id="am"></div><button onclick="applyReq()">Apply</button><div id="rq" style="margin-top:10px"></div></div>
+<div class="box"><h2 style="margin:0 0 8px">বন্ধুকে ইনভাইট করুন</h2><p style="font-size:13px">বন্ধু জয়েন করলে আপনি পাবেন ৳10</p><input readonly value="${location.origin}/?ref=${user.name}" onclick="this.select()"></div><div class="box"><h2 style="margin:0 0 8px">লেনদেনের ইতিহাস</h2><table id="tx"></table></div>`;
+ loadReqs();api('me').then(j=>{$('#tx').innerHTML=j.tx.map(t=>`<tr><td>${new Date(t.t).toLocaleString()}</td><td>${t.type}</td><td class="${t.amt>=0?'win':'lose'}">${t.amt>0?'+':''}${t.amt}</td></tr>`).join('')})}
+async function loadReqs(){const j=await api('requests');const L={pending:'<span style="color:#f5c542">অপেক্ষমাণ</span>',success:'<span class=win>Success</span>',failed:'<span class=lose>Failed</span>'};$('#rq').innerHTML='<table>'+j.reqs.map(r=>`<tr><td>${new Date(r.t).toLocaleString()}</td><td>৳${r.amount}</td><td>${L[r.status]}</td></tr>`).join('')+'</table>'}
+async function applyReq(){const j=await api('apply',{amount:$('#aa').value,note:$('#an').value});$('#am').innerHTML=j.error?`<div class=err>${j.error}</div>`:'<div class=win>আবেদন পাঠানো হয়েছে, অ্যাডমিনের অনুমোদনের অপেক্ষায়</div>';if(!j.error){$('#aa').value='';loadReqs()}}
+function promo(){app.innerHTML=`<h2>🏷️ প্রমোশন</h2><div class="box"><b>🎁 নতুন মেম্বার বোনাস</b><p>জয়েন করলেই ৳18 ফ্রি।</p></div><div class="box"><b>🎡 লাকি রুলেট</b><p>প্রতি ৬ ঘণ্টায় ফ্রি স্পিন, প্রাইজ ৳2 থেকে ৳1000।</p><button onclick="go('#/rewards')">স্পিন করুন</button></div><div class="box"><b>👥 ইনভাইট বোনাস</b><p>প্রতিটি বন্ধু জয়েন করলে ৳10।</p><button onclick="go('#/me')">লিংক নিন</button></div>`}
 function logout(){tok=null;localStorage.removeItem('tok');route()}
-const betBox=`<input id="bet" type="number" min="1" value="10" placeholder="বেট (কয়েন)">`;
+const betBox=`<input id="bet" type="number" min="1" value="10" placeholder="বেট (৳)">`;
 async function play(g,b){const j=await api('play/'+g,b);return j}
 function gameView(g){
  const title=G.find(x=>x[0]===g);const h=`<div class="box"><h2 style="margin:0 0 8px">${title[1]} ${title[2]}</h2>`;
@@ -66,18 +71,18 @@ function gameView(g){
  if(g==='slots')app.innerHTML=h+`${betBox}<div class="res reels" id="r">🎰🎰🎰</div><button onclick="doSlots()">স্পিন</button></div>`;
  if(g==='crash')app.innerHTML=h+`${betBox}<div class="res" id="r" style="font-size:44px">1.00x</div><div class="row"><button id="cb" onclick="crashStart()">বেট</button><button id="cc" class="sec" onclick="crashCash()" disabled>ক্যাশ আউট</button></div><div class=err id="e"></div></div>`}
 const out=(j,t)=>{ if(j.error){$('#r').innerHTML=`<span class=err>${j.error}</span>`;return false} return true};
-const msg=j=>j.win?`<div class=win>জিতেছেন +${j.payout}</div>`:`<div class=lose>হেরেছেন</div>`;
+const msg=j=>j.win?`<div class=win>জিতেছেন +৳${j.payout}</div>`:`<div class=lose>হেরেছেন</div>`;
 async function doDice(){const j=await play('dice',{bet:$('#bet').value,target:$('#tg').value});if(out(j))$('#r').innerHTML=`🎲 ${j.roll}${msg(j)}`}
 async function doFlip(p){const j=await play('flip',{bet:$('#bet').value,pick:p});if(out(j))$('#r').innerHTML=`${j.result==='H'?'হেড':'টেইল'}${msg(j)}`}
 async function doSlots(){const j=await play('slots',{bet:$('#bet').value});if(out(j))$('#r').innerHTML=`${j.reels.join('')}${msg(j)}`}
 let ci;
 async function crashStart(){const j=await api('play/crash/start',{bet:$('#bet').value});if(j.error)return $('#e').textContent=j.error;$('#e').textContent='';$('#cb').disabled=true;$('#cc').disabled=false;$('#r').style.color='#fff';
  ci=setInterval(async()=>{const s=await api('play/crash/state');if(s.crashed){clearInterval(ci);$('#r').innerHTML=`<span class=lose>💥 ${s.at}x এ ক্র্যাশ</span>`;$('#cb').disabled=false;$('#cc').disabled=true}else if(s.mult)$('#r').textContent=s.mult.toFixed(2)+'x'},250)}
-async function crashCash(){clearInterval(ci);const s=await api('play/crash/cash',{});$('#cb').disabled=false;$('#cc').disabled=true;$('#r').innerHTML=s.crashed?`<span class=lose>💥 ${s.at}x এ ক্র্যাশ</span>`:`<span class=win>+${s.payout.toFixed(2)} (${s.mult}x)</span>`}
+async function crashCash(){clearInterval(ci);const s=await api('play/crash/cash',{});$('#cb').disabled=false;$('#cc').disabled=true;$('#r').innerHTML=s.crashed?`<span class=lose>💥 ${s.at}x এ ক্র্যাশ</span>`:`<span class=win>+৳${s.payout.toFixed(2)} (${s.mult}x)</span>`}
 async function route(){clearInterval(tick);clearInterval(ci);const h=location.hash||'#/';
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h||(h.startsWith('#/play')&&a.id==='n3')));
- if(!tok){$('#bal').textContent='🪙 —';return authView()}
+ if(!tok){$('#bal').textContent='৳ —';return authView()}
  if(!user){const j=await api('me');if(j.error)return authView();wheel=j.wheel}
- if(h==='#/rewards')rewards();else if(h==='#/games')games();else if(h==='#/me')me();else if(h.startsWith('#/play/'))gameView(h.slice(7));else home()}
+ if(h==='#/rewards')rewards();else if(h==='#/games')games();else if(h==='#/me')me();else if(h==='#/promo')promo();else if(h.startsWith('#/play/'))gameView(h.slice(7));else home()}
 addEventListener('hashchange',route);route();
 </script></body></html>

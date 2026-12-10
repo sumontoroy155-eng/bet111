@@ -6,9 +6,10 @@ button.r{background:#e55}table{width:100%;border-collapse:collapse;font-size:13p
 .g{color:#6dff9b}.b{color:#ff8080}</style></head><body>
 <h1>🛠 bmbet111 অ্যাডমিন</h1><div id="login" class="c"><input id="pw" type="password" placeholder="Admin password"> <button onclick="login()">Login</button> <span id="e" class="b"></span></div>
 <div id="main" hidden>
-<div class="s"><div>👥 <span id="su"></span></div><div>🪙 <span id="sc"></span></div></div>
-<div class="c"><b>কয়েন যোগ / কাটা</b><br><br><input id="un" placeholder="ইউজারনেম"> <input id="am" type="number" placeholder="+500 / -200"> <input id="nt" placeholder="নোট"> <button onclick="coins()">Apply</button> <span id="m"></span></div>
-<div class="c"><b>ইউজার</b><table><thead><tr><th>নাম<th>কয়েন<th>VIP<th>স্ট্যাটাস<th></thead><tbody id="us"></tbody></table></div>
+<div class="s"><div>👥 <span id="su"></span></div><div>৳ <span id="sc"></span></div></div>
+<div class="c"><b>ব্যালেন্স যোগ / কাটা</b><br><br><input id="un" placeholder="ইউজারনেম"> <input id="am" type="number" placeholder="+500 / -200"> <input id="nt" placeholder="নোট"> <button onclick="coins()">Apply</button> <span id="m"></span></div>
+<div class="c"><b>আবেদনসমূহ (Apply)</b><table><thead><tr><th>সময়<th>ইউজার<th>পরিমাণ<th>নোট<th>স্ট্যাটাস<th></thead><tbody id="rq"></tbody></table></div>
+<div class="c"><b>ইউজার</b><table><thead><tr><th>নাম<th>ব্যালেন্স<th>VIP<th>স্ট্যাটাস<th></thead><tbody id="us"></tbody></table></div>
 <div class="c"><b>সাম্প্রতিক লেনদেন</b><table id="tx"></table></div></div>
 <script>
 let pw=sessionStorage.pw||'';const $=s=>document.querySelector(s);
@@ -16,7 +17,8 @@ async function a(p,b){const r=await fetch('/api/admin/'+p,{method:'POST',headers
 async function login(){pw=$('#pw').value;load()}
 async function load(){const j=await a('users');if(j.s!==200){$('#e').textContent='ভুল পাসওয়ার্ড';return}sessionStorage.pw=pw;$('#login').hidden=1;$('#main').hidden=0;
 $('#su').textContent=j.stats.users;$('#sc').textContent=j.stats.coins.toLocaleString();
-$('#us').innerHTML=j.users.map(u=>`<tr><td>${u.name}<td>${u.coins}<td><input style="width:50px" value="${u.vip}" onchange="act('vip',{name:'${u.name}',vip:this.value})"><td>${u.banned?'<span class=b>ব্যান</span>':'ok'}<td><button onclick="pick('${u.name}')">কয়েন</button> <button onclick="act('resetspin',{name:'${u.name}'})">স্পিন রিসেট</button> <button class=r onclick="act('ban',{name:'${u.name}'})">${u.banned?'আনব্যান':'ব্যান'}</button>`).join('');
+$('#us').innerHTML=j.users.map(u=>`<tr><td>${u.name}<td>${u.coins}<td><input style="width:50px" value="${u.vip}" onchange="act('vip',{name:'${u.name}',vip:this.value})"><td>${u.banned?'<span class=b>ব্যান</span>':'ok'}<td><button onclick="pick('${u.name}')">ব্যালেন্স</button> <button onclick="act('resetspin',{name:'${u.name}'})">স্পিন রিসেট</button> <button class=r onclick="act('ban',{name:'${u.name}'})">${u.banned?'আনব্যান':'ব্যান'}</button>`).join('');
+$('#rq').innerHTML=j.reqs.map(r=>`<tr><td>${new Date(r.t).toLocaleString()}<td>${r.user}<td>৳${r.amount}<td>${r.note||''}<td>${r.status==='pending'?'অপেক্ষমাণ':r.status==='success'?'<span class=g>Success</span>':'<span class=b>Failed</span>'}<td>${r.status==='pending'?`<button onclick="act('req',{id:'${r.id}',action:'approve'})">Success</button> <button class=r onclick="act('req',{id:'${r.id}',action:'reject'})">Failed</button>`:''}`).join('');
 $('#tx').innerHTML=j.tx.map(t=>`<tr><td>${new Date(t.t).toLocaleString()}<td>${t.user}<td>${t.type}<td class="${t.amt>=0?'g':'b'}">${t.amt}<td>${t.bal}`).join('')}
 const pick=n=>{$('#un').value=n;$('#am').focus()};
 async function act(p,b){await a(p,b);load()}
