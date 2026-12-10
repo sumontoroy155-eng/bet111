@@ -4,7 +4,7 @@ input,button{padding:9px;border-radius:8px;border:1px solid #345;background:#1a2
 button.r{background:#e55}table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}td,th{padding:7px;border-bottom:1px solid #ffffff18;text-align:left}
 .c{background:#18222c;padding:14px;border-radius:12px;margin:12px 0}.s{display:flex;gap:12px}.s div{flex:1;background:#18222c;padding:14px;border-radius:12px;font-size:20px}
 .g{color:#6dff9b}.b{color:#ff8080}</style></head><body>
-<h1>🛠 bmbet111 অ্যাডমিন</h1><div id="login" class="c"><input id="pw" type="password" placeholder="Admin password"> <button onclick="login()">Login</button> <span id="e" class="b"></span></div>
+<h1>🛠 bmbet111 অ্যাডমিন</h1><div id="login" class="c"><input id="an" placeholder="Admin username"> <input id="pw" type="password" placeholder="Admin password"> <button onclick="login()">Login</button> <span id="e" class="b"></span></div>
 <div id="main" hidden>
 <div class="s"><div>👥 <span id="su"></span></div><div>৳ <span id="sc"></span></div></div>
 <div class="c"><b>ব্যালেন্স যোগ / কাটা</b><br><br><input id="un" placeholder="ইউজারনেম"> <input id="am" type="number" placeholder="+500 / -200"> <input id="nt" placeholder="নোট"> <button onclick="coins()">Apply</button> <span id="m"></span></div>
@@ -14,7 +14,7 @@ button.r{background:#e55}table{width:100%;border-collapse:collapse;font-size:13p
 <script>
 let pw=sessionStorage.pw||'';const $=s=>document.querySelector(s);
 async function a(p,b){const r=await fetch('/api/admin/'+p,{method:'POST',headers:{'content-type':'application/json','x-admin':pw},body:JSON.stringify(b||{})});return{s:r.status,...await r.json()}}
-async function login(){pw=$('#pw').value;load()}
+async function login(){const r=await fetch('/api/login',{method:'POST',body:JSON.stringify({name:$('#an').value,password:$('#pw').value})});const j=await r.json();if(!j.admin){$('#e').textContent='ভুল ইউজারনেম বা পাসওয়ার্ড';return}pw=j.key;load()}
 async function load(){const j=await a('users');if(j.s!==200){$('#e').textContent='ভুল পাসওয়ার্ড';return}sessionStorage.pw=pw;$('#login').hidden=1;$('#main').hidden=0;
 $('#su').textContent=j.stats.users;$('#sc').textContent=j.stats.coins.toLocaleString();
 $('#us').innerHTML=j.users.map(u=>`<tr><td>${u.name}<td>${u.coins}<td><input style="width:50px" value="${u.vip}" onchange="act('vip',{name:'${u.name}',vip:this.value})"><td>${u.banned?'<span class=b>ব্যান</span>':'ok'}<td><button onclick="pick('${u.name}')">ব্যালেন্স</button> <button onclick="act('resetspin',{name:'${u.name}'})">স্পিন রিসেট</button> <button class=r onclick="act('ban',{name:'${u.name}'})">${u.banned?'আনব্যান':'ব্যান'}</button>`).join('');

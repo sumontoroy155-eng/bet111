@@ -1,7 +1,8 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const PORT=process.env.PORT||8080;
 const DATA=process.env.DATA_FILE||path.join(__dirname,'data.json');
-const ADMIN_PASS=process.env.ADMIN_PASSWORD||'admin123';
+const ADMIN_PASS=process.env.ADMIN_PASSWORD||'Bm@111admin',ADMIN_USER=(process.env.ADMIN_USER||'bmadmin').toLowerCase();
+const eq=(a,b)=>{a=Buffer.from(String(a));b=Buffer.from(String(b));return a.length===b.length&&crypto.timingSafeEqual(a,b)};
 let db={users:{},tx:[],sessions:{},reqs:[]};
 try{db=JSON.parse(fs.readFileSync(DATA))}catch{}
 db.reqs=db.reqs||[];
@@ -15,7 +16,7 @@ const send=(res,c,o)=>{res.writeHead(c,{'content-type':'application/json'});res.
 const body=req=>new Promise(r=>{let b='';req.on('data',d=>{b+=d;if(b.length>1e5)req.destroy()});req.on('end',()=>{try{r(JSON.parse(b||'{}'))}catch{r({})}})});
 const pub=u=>({name:u.name,coins:u.coins,vip:u.vip||0,nextSpin:(u.lastSpin||0)+WHEEL_CD});
 const auth=req=>{const t=(req.headers.authorization||'').replace('Bearer ','');const n=db.sessions[t];return n&&db.users[n]&&!db.users[n].banned?db.users[n]:null};
-const isAdmin=req=>req.headers['x-admin']===ADMIN_PASS;
+const isAdmin=req=>eq(req.headers['x-admin']||'',ADMIN_PASS);
 const newTok=n=>{const t=crypto.randomBytes(24).toString('hex');db.sessions[t]=n;return t};
 const types={'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
 
@@ -35,10 +36,10 @@ http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://x');const p=url.pathname;
  if(p.startsWith('/api/')){
   const b=req.method==='POST'?await body(req):{};
-  if(p==='/api/register'){const n=String(b.name||'').trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(n)||String(b.password||'').length<4)return send(res,400,{error:'ইউজারনেম ৩-২০ অক্ষর (a-z, 0-9, _) ও পাসওয়ার্ড ৪+ অক্ষর দিন'});
+  if(p==='/api/register'){const n=String(b.name||'').trim().toLowerCase();if(n===ADMIN_USER)return send(res,400,{error:'এই নাম আগে থেকেই আছে'});if(!/^[a-z0-9_]{3,20}$/.test(n)||String(b.password||'').length<4)return send(res,400,{error:'ইউজারনেম ৩-২০ অক্ষর (a-z, 0-9, _) ও পাসওয়ার্ড ৪+ অক্ষর দিন'});
    if(db.users[n])return send(res,400,{error:'এই নাম আগে থেকেই আছে'});const salt=crypto.randomBytes(8).toString('hex');
    const u=db.users[n]={name:n,salt,pw:hash(b.password,salt),coins:0,created:Date.now(),lastSpin:0,vip:0};tx(u,SIGNUP,'signup bonus');const inv=db.users[String(b.ref||'').toLowerCase()];if(inv&&inv!==u){u.ref=inv.name;tx(inv,REF_BONUS,'invite bonus: '+n)}save();return send(res,200,{token:newTok(n),user:pub(u)})}
-  if(p==='/api/login'){const n=String(b.name||'').trim().toLowerCase();const u=db.users[n];if(!u||hash(String(b.password||''),u.salt)!==u.pw)return send(res,400,{error:'ভুল ইউজারনেম বা পাসওয়ার্ড'});if(u.banned)return send(res,403,{error:'অ্যাকাউন্ট বন্ধ'});save();return send(res,200,{token:newTok(n),user:pub(u)})}
+  if(p==='/api/login'){const n=String(b.name||'').trim().toLowerCase();if(n===ADMIN_USER){return eq(b.password||'',ADMIN_PASS)?send(res,200,{admin:true,key:ADMIN_PASS}):send(res,400,{error:'ভুল ইউজারনেম বা পাসওয়ার্ড'})}const u=db.users[n];if(!u||hash(String(b.password||''),u.salt)!==u.pw)return send(res,400,{error:'ভুল ইউজারনেম বা পাসওয়ার্ড'});if(u.banned)return send(res,403,{error:'অ্যাকাউন্ট বন্ধ'});save();return send(res,200,{token:newTok(n),user:pub(u)})}
   if(p.startsWith('/api/admin/')){
    if(!isAdmin(req))return send(res,401,{error:'unauthorized'});
    if(p==='/api/admin/users'){const us=Object.values(db.users).map(u=>({name:u.name,coins:u.coins,banned:!!u.banned,created:u.created,vip:u.vip||0}));return send(res,200,{users:us,reqs:db.reqs.slice(0,200),tx:db.tx.slice(0,200),stats:{users:us.length,coins:us.reduce((a,u)=>a+u.coins,0)}})}
